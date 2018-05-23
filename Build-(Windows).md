@@ -11,4 +11,14 @@ cd C:\projects\sqlite-amalgamation-3230100
 lib /def:sqlite3.def /OUT:sqlite3.lib
 ```
 
-Next let's build [soci](http://soci.sourceforge.net/), the database abstraction layer.
+Next let's build [soci](http://soci.sourceforge.net/), the database abstraction layer.  Download the [latest version](https://sourceforge.net/projects/soci/files/latest/download?source=files) and unpack to C:\projects\soci-3.2.3.  We'll need to tweak the source code since it's not compatible with Visual Studio 2015 and later.  Open core\soci-platform.h and remove `#define snprintf _snprintf` at line 27.  Open Developer Command Prompt and build:
+```
+cd C:\projects\soci-3.2.3
+mkdir build
+cd build
+cmake -G "Visual Studio 14" -DWITH_BOOST=OFF -DWITH_DB2=OFF -DWITH_FIREBIRD=OFF -DWITH_MYSQL=OFF -DWITH_ODBC=OFF -DWITH_ORACLE=OFF -DWITH_POSTGRESQL=OFF -DWITH_SQLITE3=ON -DSQLITE3_INCLUDE_DIR=C:\projects\sqlite-amalgamation-3230100 -DSQLITE3_LIBRARY=C:\projects\sqlite-amalgamation-3230100\sqlite3.lib  ..
+msbuild SOCI.sln /p:Configuration=Release /p:Platform=Win32
+```
+In build\lib\Release you should now have libsoci_core_3_2.lib and libsoci_sqlite3_3_2.lib.
+
+
