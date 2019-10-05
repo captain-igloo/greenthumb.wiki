@@ -28,4 +28,4 @@ Finally we need to build greenthumb itself.  Clone the repository:
 cd C:\projects
 git clone https://github.com/captain-igloo/greenthumb.git
 ```
-Open C:\projects\greenthumb\greenthumb.sln in Visual Studio and select "Release" and "Win32" configuration.  Select Build -> Build Solution to build.
+Open C:\projects\greenthumb\greenthumb.sln in Visual Studio and select "Release" and "Win32" configuration.  Select Build -> Build Solution.
