@@ -21,7 +21,7 @@ msbuild SOCI.sln /p:Configuration=Release /p:Platform=Win32
 ```
 In build\lib\Release you should now have libsoci_core_3_2.lib and libsoci_sqlite3_3_2.lib.
 
-The last dependency is wxWidgets, download [version 3.1.4](https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.4/wxWidgets-3.1.4.zip) and unpack to C:\projects\wxWidgets-3.0.4. Open build\msw\wx_vc12.sln in Visual Studio, select "Release" and "Win32" configuration.  Select Build -> Build Solution to build.
+The last dependency is wxWidgets, download [version 3.1.4](https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.4/wxWidgets-3.1.4.zip) and unpack to C:\projects\wxWidgets-3.1.4. Open build\msw\wx_vc12.sln in Visual Studio, select "Release" and "Win32" configuration.  Select Build -> Build Solution to build.
 
 Finally we need to build greenthumb itself.  Clone the repository:
 ```
